@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Digital Saathi – Digital Literacy Portal for Elderly Citizens</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f6ff;--card:#fff;--tx:#1a1f3d;--b:#2456d6;--p:#6d3fd1;--g:#14803c;--bd:#cfd8f6;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10142b;--card:#1b2145;--tx:#eef1ff;--bd:#38408a;--b:#4f7cff;--p:#9a74ff;--g:#2fb865}}
+:root[data-theme="dark"]{--bg:#10142b;--card:#1b2145;--tx:#eef1ff;--bd:#38408a;--b:#4f7cff;--p:#9a74ff;--g:#2fb865}
+body.hc{--bg:#000;--card:#000;--tx:#fff;--bd:#ffeb3b;--b:#ffeb3b;--p:#ffeb3b;--g:#ffeb3b;--on:#000}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.6 "Atkinson Hyperlegible","Noto Sans","Noto Sans Kannada","Noto Sans Devanagari",system-ui,sans-serif}
+h1,h2,h3{line-height:1.25;margin:.3em 0}h1{font-size:1.9rem}h2{font-size:1.6rem}h3{font-size:1.2rem}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--p);outline-offset:3px}
+body.hc :focus-visible{outline-color:#fff}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:3px solid var(--b);padding:.5rem .8rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.brand{font-size:1.3rem;font-weight:800;color:var(--p);background:none;border:0;cursor:pointer;min-height:48px}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{min-height:48px;padding:.3rem .9rem;border-radius:99px;border:2px solid var(--b);background:var(--card);cursor:pointer;font-weight:600}
+.chip.on{background:var(--b);color:var(--on)}
+.nav{display:flex;gap:.5rem;overflow-x:auto;padding:.7rem .8rem}
+.nav .chip{white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:1rem .8rem 3rem}
+.hero{background:linear-gradient(120deg,var(--b),var(--p));color:#fff;border-radius:28px;padding:1.4rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+body.hc .hero{background:#000;border:3px solid #ffeb3b;color:#fff}
+.hero .art{font-size:4rem;letter-spacing:.2rem}
+.btn{min-height:56px;padding:.6rem 1.4rem;border-radius:16px;border:0;background:var(--b);color:var(--on);font-weight:700;cursor:pointer;margin:.25rem .25rem .25rem 0}
+.btn.green{background:var(--g)}.btn.pur{background:var(--p)}
+.btn.ghost{background:var(--card);color:var(--tx);border:2px solid var(--b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:1rem 0}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:22px;padding:1rem;margin-bottom:1rem}
+.sec{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5rem;cursor:pointer;border-top:10px solid var(--c);margin:0;min-height:190px;justify-content:center;font-weight:700}
+.sec:hover{transform:translateY(-3px)}
+.sec .ic,.lesson .ic{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font-size:2.6rem;background:color-mix(in srgb,var(--c,var(--b)) 18%,var(--card))}
+.lesson .ic{width:64px;height:64px;font-size:2rem;flex:none}
+.lesson .head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:1rem;width:100%;min-height:72px;cursor:pointer;font-weight:700;font-size:1.2rem}
+.lesson .head span:nth-child(2){flex:1}
+.step{font-size:1.5rem;font-weight:700;background:color-mix(in srgb,var(--g) 14%,var(--card));border-radius:16px;padding:1rem}
+.search{width:100%;min-height:60px;padding:.5rem 1rem;border-radius:18px;border:3px solid var(--b);background:var(--card);margin:1rem 0 .3rem}
+.field{width:100%;min-height:60px;padding:.4rem 1rem;border:3px solid var(--bd);border-radius:14px;background:var(--card);margin:.3rem 0 .8rem;font-size:1.3rem;letter-spacing:.1rem}
+.login{max-width:520px;margin:1rem auto}
+.err{color:#b3261e;font-weight:700}body.hc .err{color:#ff8a80}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:.8rem 1.2rem;border-radius:14px;z-index:9;max-width:90%}
+.bar-p{height:16px;border-radius:9px;background:var(--bd);overflow:hidden}.bar-p i{display:block;height:100%;background:var(--g)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useEffect}=React;
+const L={en:'English',kn:'ಕನ್ನಡ',hi:'हिन्दी'},V={en:'en-IN',kn:'kn-IN',hi:'hi-IN'},I={en:0,kn:1,hi:2};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const T={
+en:{app:'Digital Saathi',tag:'Digital Literacy Portal for Elderly Citizens',lang:'Choose your language',phone:'Mobile number',send:'Send OTP',otp:'Enter 6-digit OTP',login:'Login',guest:'Continue as Guest',demo:'Demo only: no SMS is sent. Use OTP 123456.',badPh:'Please enter a valid 10-digit mobile number.',badOtp:'Wrong OTP. Please try again.',home:'Home',search:'Search lessons…',read:'Read aloud',stop:'Stop',done:'Mark as learned',undo:'Learned ✓ (undo)',next:'Next',back:'Back',out:'Logout',hi:'Namaste',guestN:'Guest',step:'Step',prog:'Lessons learned',none:'Nothing found. Try another word.',share:'Share it',hang:'Hang up and report',right:'Correct! Never share your OTP.',wrong:'Not correct. Never share your OTP.',quiz:'Quick safety quiz',qq:'A caller says he is from your bank and asks for your OTP. What do you do?',call:'Call',nosp:'Voice is not supported on this device.',ytn:'Opens YouTube search in a new tab.',welcome:'Welcome to Digital Saathi. Enter your mobile number, or continue as guest.',about:'Digital Saathi teaches senior citizens smartphones, UPI, online health services and safety in simple language. Learn slowly. Do not be afraid of mistakes. Every lesson is short, and you can listen to it as many times as you like.',helpt:'Need help? Call these numbers:',hc:'High contrast',pick:'Choose a topic'},
+kn:{app:'ಡಿಜಿಟಲ್ ಸಾಥಿ',tag:'ಹಿರಿಯ ನಾಗರಿಕರಿಗಾಗಿ ಡಿಜಿಟಲ್ ಸಾಕ್ಷರತಾ ಪೋರ್ಟಲ್',lang:'ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ',phone:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',send:'OTP ಕಳುಹಿಸಿ',otp:'6 ಅಂಕಿಯ OTP ನಮೂದಿಸಿ',login:'ಲಾಗಿನ್',guest:'ಅತಿಥಿಯಾಗಿ ಮುಂದುವರಿಯಿರಿ',demo:'ಇದು ಡೆಮೊ ಮಾತ್ರ: SMS ಕಳುಹಿಸುವುದಿಲ್ಲ. OTP 123456 ಬಳಸಿ.',badPh:'ದಯವಿಟ್ಟು ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',badOtp:'OTP ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',home:'ಮುಖಪುಟ',search:'ಪಾಠಗಳನ್ನು ಹುಡುಕಿ…',read:'ಓದಿ ಹೇಳಿ',stop:'ನಿಲ್ಲಿಸಿ',done:'ಕಲಿತೆ ಎಂದು ಗುರುತಿಸಿ',undo:'ಕಲಿತೆ ✓ (ರದ್ದು)',next:'ಮುಂದೆ',back:'ಹಿಂದೆ',out:'ಲಾಗ್ ಔಟ್',hi:'ನಮಸ್ಕಾರ',guestN:'ಅತಿಥಿ',step:'ಹಂತ',prog:'ಕಲಿತ ಪಾಠಗಳು',none:'ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ.',share:'ಹಂಚಿಕೊಳ್ಳುತ್ತೇನೆ',hang:'ಕರೆ ಕಟ್ ಮಾಡಿ ದೂರು ನೀಡುತ್ತೇನೆ',right:'ಸರಿ! OTP ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.',wrong:'ತಪ್ಪು. OTP ಯನ್ನು ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.',quiz:'ಸುರಕ್ಷತಾ ರಸಪ್ರಶ್ನೆ',qq:'ಬ್ಯಾಂಕಿನವರೆಂದು ಹೇಳಿ ಒಬ್ಬರು ನಿಮ್ಮ OTP ಕೇಳಿದರು. ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?',call:'ಕರೆ ಮಾಡಿ',nosp:'ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಬೆಂಬಲವಿಲ್ಲ.',ytn:'ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಯೂಟ್ಯೂಬ್ ಹುಡುಕಾಟ ತೆರೆಯುತ್ತದೆ.',welcome:'ಡಿಜಿಟಲ್ ಸಾಥಿಗೆ ಸ್ವಾಗತ. ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ ಅಥವಾ ಅತಿಥಿಯಾಗಿ ಮುಂದುವರಿಯಿರಿ.',about:'ಡಿಜಿಟಲ್ ಸಾಥಿ ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಸರಳ ಭಾಷೆಯಲ್ಲಿ ಸ್ಮಾರ್ಟ್‌ಫೋನ್, UPI, ಆರೋಗ್ಯ ಸೇವೆ ಮತ್ತು ಸುರಕ್ಷತೆಯನ್ನು ಕಲಿಸುತ್ತದೆ. ನಿಧಾನವಾಗಿ ಕಲಿಯಿರಿ, ತಪ್ಪುಗಳಿಗೆ ಭಯಪಡಬೇಡಿ.',helpt:'ಸಹಾಯ ಬೇಕೇ? ಈ ಸಂಖ್ಯೆಗಳಿಗೆ ಕರೆ ಮಾಡಿ:',hc:'ಹೆಚ್ಚು ಕಾಂಟ್ರಾಸ್ಟ್',pick:'ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ'},
+hi:{app:'डिजिटल साथी',tag:'वरिष्ठ नागरिकों के लिए डिजिटल साक्षरता पोर्टल',lang:'अपनी भाषा चुनें',phone:'मोबाइल नंबर',send:'OTP भेजें',otp:'6 अंकों का OTP डालें',login:'लॉगिन',guest:'अतिथि के रूप में जारी रखें',demo:'यह सिर्फ डेमो है: SMS नहीं भेजा जाता। OTP 123456 डालें।',badPh:'कृपया सही 10 अंकों का मोबाइल नंबर डालें।',badOtp:'OTP गलत है। फिर कोशिश करें।',home:'होम',search:'पाठ खोजें…',read:'पढ़कर सुनाएँ',stop:'रोकें',done:'सीख लिया, चिह्नित करें',undo:'सीख लिया ✓ (वापस)',next:'आगे',back:'पीछे',out:'लॉग आउट',hi:'नमस्ते',guestN:'अतिथि',step:'चरण',prog:'सीखे हुए पाठ',none:'कुछ नहीं मिला। दूसरा शब्द आज़माएँ।',share:'बता दूँगा',hang:'कॉल काटकर शिकायत करूँगा',right:'सही! OTP किसी को न बताएँ।',wrong:'गलत। OTP किसी को न बताएँ।',quiz:'सुरक्षा प्रश्नोत्तरी',qq:'कोई खुद को बैंक वाला बताकर आपका OTP मांगता है। आप क्या करेंगे?',call:'कॉल करें',nosp:'इस डिवाइस पर आवाज़ समर्थित नहीं है।',ytn:'नए टैब में यूट्यूब खोज खुलेगी।',welcome:'डिजिटल साथी में आपका स्वागत है। अपना मोबाइल नंबर डालें या अतिथि के रूप में जारी रखें।',about:'डिजिटल साथी वरिष्ठ नागरिकों को आसान भाषा में स्मार्टफोन, UPI, स्वास्थ्य सेवाएँ और सुरक्षा सिखाता है। धीरे-धीरे सीखें, गलतियों से न डरें।',helpt:'मदद चाहिए? इन नंबरों पर कॉल करें:',hc:'ज़्यादा कंट्रास्ट',pick:'विषय चुनें'}
+};
+
+const S=[
+{id:'skills',i:'📱',c:'#2456d6',t:['Digital Skills','ಡಿಜಿಟಲ್ ಕೌಶಲ್ಯಗಳು','डिजिटल कौशल']},
+{id:'upi',i:'💳',c:'#6d3fd1',t:['UPI & Payments','UPI ಮತ್ತು ಪಾವತಿ','UPI और भुगतान']},
+{id:'health',i:'🩺',c:'#14803c',t:['Health & Doctor Assistance','ಆರೋಗ್ಯ ಮತ್ತು ವೈದ್ಯ ಸಹಾಯ','स्वास्थ्य और डॉक्टर सहायता']},
+{id:'yt',i:'▶️',c:'#2456d6',t:['YouTube Tutorials','ಯೂಟ್ಯೂಬ್ ಪಾಠಗಳು','यूट्यूब ट्यूटोरियल']},
+{id:'safe',i:'🛡️',c:'#6d3fd1',t:['Internet Safety','ಇಂಟರ್ನೆಟ್ ಸುರಕ್ಷತೆ','इंटरनेट सुरक्षा']},
+{id:'about',i:'👨‍👩‍👧',c:'#14803c',t:['About Us','ನಮ್ಮ ಬಗ್ಗೆ','हमारे बारे में']},
+{id:'help',i:'☎️',c:'#2456d6',t:['Help & Support','ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ','सहायता और समर्थन']}
+];
+
+// Lessons: p = steps in [English, Kannada, Hindi]
+const C=[
+{id:'wa',s:'skills',e:'📹',t:['Make a video call on WhatsApp','ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಡಿಯೋ ಕರೆ','व्हाट्सऐप पर वीडियो कॉल'],p:[
+ ['Open WhatsApp and tap a contact.','Tap the camera icon at the top.','Tap the red button to end the call.'],
+ ['ವಾಟ್ಸಾಪ್ ತೆರೆದು ಸಂಪರ್ಕ ಆಯ್ಕೆಮಾಡಿ.','ಮೇಲಿನ ಕ್ಯಾಮೆರಾ ಚಿಹ್ನೆ ಒತ್ತಿ.','ಕೆಂಪು ಬಟನ್ ಒತ್ತಿ ಕರೆ ಮುಗಿಸಿ.'],
+ ['व्हाट्सऐप खोलें और संपर्क चुनें।','ऊपर कैमरा आइकन दबाएँ।','लाल बटन दबाकर कॉल खत्म करें।']]},
+{id:'vs',s:'skills',e:'🎤',t:['Search by voice','ಧ್ವನಿಯಿಂದ ಹುಡುಕಿ','आवाज़ से खोजें'],p:[
+ ['Open the Google app.','Tap the microphone icon.','Speak your question clearly.'],
+ ['ಗೂಗಲ್ ಆ್ಯಪ್ ತೆರೆಯಿರಿ.','ಮೈಕ್ರೊಫೋನ್ ಚಿಹ್ನೆ ಒತ್ತಿ.','ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಿ.'],
+ ['गूगल ऐप खोलें।','माइक्रोफोन आइकन दबाएँ।','अपना सवाल साफ़ बोलें।']]},
+{id:'pay',s:'upi',e:'📷',t:['Pay a shop with UPI','ಅಂಗಡಿಗೆ UPI ಪಾವತಿ','दुकान को UPI से भुगतान'],p:[
+ ['Open your UPI app and tap Scan.','Scan the shop’s QR code and type the amount.','Enter your UPI PIN and tap Pay.'],
+ ['UPI ಆ್ಯಪ್ ತೆರೆದು ಸ್ಕ್ಯಾನ್ ಒತ್ತಿ.','ಅಂಗಡಿಯ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ಮೊತ್ತ ಬರೆಯಿರಿ.','UPI ಪಿನ್ ಹಾಕಿ ಪಾವತಿ ಒತ್ತಿ.'],
+ ['UPI ऐप खोलकर स्कैन दबाएँ।','दुकान का QR कोड स्कैन करें और रकम लिखें।','UPI पिन डालकर भुगतान दबाएँ।']]},
+{id:'pin',s:'upi',e:'🔒',t:['Keep your PIN secret','ನಿಮ್ಮ ಪಿನ್ ರಹಸ್ಯವಾಗಿಡಿ','अपना पिन गुप्त रखें'],p:[
+ ['You never need a PIN to receive money.','Never tell your PIN or OTP to anyone.','If unsure, call 1930.'],
+ ['ಹಣ ಪಡೆಯಲು ಪಿನ್ ಬೇಕಾಗಿಲ್ಲ.','ಪಿನ್ ಅಥವಾ OTP ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.','ಸಂಶಯವಿದ್ದರೆ 1930 ಗೆ ಕರೆ ಮಾಡಿ.'],
+ ['पैसे पाने के लिए पिन की ज़रूरत नहीं होती।','पिन या OTP किसी को न बताएँ।','शक हो तो 1930 पर कॉल करें।']]},
+{id:'doc',s:'health',e:'👨‍⚕️',t:['See a doctor on your phone','ಫೋನ್‌ನಲ್ಲಿ ವೈದ್ಯರ ಸಲಹೆ','फोन पर डॉक्टर से सलाह'],p:[
+ ['Open the eSanjeevani app or website.','Register with your mobile number.','Choose a doctor and join the video call.'],
+ ['ಇ-ಸಂಜೀವನಿ ಆ್ಯಪ್ ಅಥವಾ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ.','ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯಿಂದ ನೋಂದಾಯಿಸಿ.','ವೈದ್ಯರನ್ನು ಆರಿಸಿ ವಿಡಿಯೋ ಕರೆಗೆ ಸೇರಿ.'],
+ ['ई-संजीवनी ऐप या वेबसाइट खोलें।','अपने मोबाइल नंबर से रजिस्टर करें।','डॉक्टर चुनें और वीडियो कॉल से जुड़ें।']]},
+{id:'med',s:'health',e:'💊',t:['Medicine reminder alarm','ದವಾ ನೆನಪಿನ ಅಲಾರಂ','दवा याद दिलाने वाला अलार्म'],p:[
+ ['Open the Clock app and tap Alarm.','Set the time you take your medicine.','Name the alarm, for example “BP tablet”.'],
+ ['ಗಡಿಯಾರ ಆ್ಯಪ್‌ನಲ್ಲಿ ಅಲಾರಂ ಒತ್ತಿ.','ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುವ ಸಮಯ ಇಡಿ.','ಅಲಾರಂಗೆ ಹೆಸರು ಕೊಡಿ, ಉದಾ. “ಬಿಪಿ ಮಾತ್ರೆ”.'],
+ ['घड़ी ऐप में अलार्म दबाएँ।','दवा लेने का समय चुनें।','अलार्म का नाम लिखें, जैसे “बीपी की गोली”।']]},
+{id:'fake',s:'safe',e:'🚨',t:['Spot a fake call or message','ನಕಲಿ ಕರೆ ಅಥವಾ ಸಂದೇಶ ಗುರುತಿಸಿ','नकली कॉल या संदेश पहचानें'],p:[
+ ['Banks never ask for OTP or PIN.','Do not click links from strangers.','Report fraud: call 1930.'],
+ ['ಬ್ಯಾಂಕ್ OTP ಅಥವಾ ಪಿನ್ ಕೇಳುವುದಿಲ್ಲ.','ಅಪರಿಚಿತರ ಲಿಂಕ್ ಒತ್ತಬೇಡಿ.','ವಂಚನೆ ವರದಿ ಮಾಡಲು 1930 ಗೆ ಕರೆ ಮಾಡಿ.'],
+ ['बैंक कभी OTP या पिन नहीं मांगता।','अनजान लोगों के लिंक न दबाएँ।','धोखाधड़ी की सूचना के लिए 1930 पर कॉल करें।']]}
+];
+const YT=['WhatsApp video call for beginners','PhonePe UPI payment','Google Pay for beginners','eSanjeevani online doctor','How to avoid online fraud'];
+const HELP=[['Senior Citizen Helpline','ಹಿರಿಯ ನಾಗರಿಕರ ಸಹಾಯವಾಣಿ','वरिष्ठ नागरिक हेल्पलाइन','14567'],['Cyber Fraud Helpline','ಸೈಬರ್ ವಂಚನೆ ಸಹಾಯವಾಣಿ','साइबर धोखाधड़ी हेल्पलाइन','1930'],['Ambulance','ಆಂಬ್ಯುಲೆನ್ಸ್','एम्बुलेंस','108']];
+
+function Lesson({c,k,t,speak,done,toggle}){
+  const [open,setOpen]=useState(false),[i,setI]=useState(0);
+  const st=c.p[k],d=done[c.id];
+  return <div className="card lesson">
+    <button className="head" aria-expanded={open} onClick={()=>{setOpen(!open);setI(0)}}>
+      <span className="ic">{c.e}</span><span>{c.t[k]}</span><span>{d?'✅':open?'▲':'▼'}</span>
+    </button>
+    {open&&<div>
+      <p><b>{t.step} {i+1}/{st.length}</b></p>
+      <p className="step">{st[i]}</p>
+      <button className="btn ghost" disabled={!i} onClick={()=>setI(i-1)}>← {t.back}</button>
+      <button className="btn pur" onClick={()=>speak(st[i])}>🔊 {t.read}</button>
+      {i<st.length-1
+        ?<button className="btn" onClick={()=>setI(i+1)}>{t.next} →</button>
+        :<button className="btn green" onClick={()=>toggle(c.id)}>{d?t.undo:t.done}</button>}
+    </div>}
+  </div>;
+}
+
+function Quiz({t,k,speak}){
+  const [a,setA]=useState(null);
+  return <div className="card">
+    <h3>🧠 {t.quiz}</h3><p>{t.qq}</p>
+    <button className="btn pur" onClick={()=>speak(t.qq)}>🔊 {t.read}</button><br/>
+    <button className="btn ghost" onClick={()=>setA('x')}>{t.share}</button>
+    <button className="btn green" onClick={()=>setA('ok')}>{t.hang}</button>
+    {a&&<p className="step" role="status">{a==='ok'?'✅ '+t.right:'❌ '+t.wrong}</p>}
+  </div>;
+}
+
+function Login({t,lang,setLang,onLogin,speak}){
+  const [ph,setPh]=useState(''),[otp,setOtp]=useState(''),[step,setStep]=useState(0),[err,setErr]=useState('');
+  const send=()=>/^[6-9]\d{9}$/.test(ph)?(setErr(''),setStep(1)):setErr(t.badPh);
+  const verify=()=>otp==='123456'?onLogin({phone:ph}):setErr(t.badOtp);
+  return <div className="login card">
+    <div style={{textAlign:'center',fontSize:'3.5rem'}}>👵🤝👴</div>
+    <h1 style={{textAlign:'center'}}>{t.app}</h1>
+    <p style={{textAlign:'center'}}>{t.tag}</p>
+    <h3>{t.lang}</h3>
+    <div>{Object.keys(L).map(l=><button key={l} className={'btn '+(l===lang?'':'ghost')} onClick={()=>setLang(l)}>{L[l]}</button>)}</div>
+    <button className="btn pur" onClick={()=>speak(t.welcome)}>🔊 {t.read}</button>
+    <label htmlFor="ph"><b>{t.phone}</b></label>
+    <input id="ph" className="field" inputMode="numeric" maxLength={10} placeholder="9XXXXXXXXX" value={ph} onChange={e=>setPh(e.target.value.replace(/\D/g,''))}/>
+    {step===1&&<><label htmlFor="otp"><b>{t.otp}</b></label>
+      <input id="otp" className="field" inputMode="numeric" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,''))}/>
+      <p>{t.demo}</p></>}
+    {err&&<p className="err" role="alert">{err}</p>}
+    {step===0?<button className="btn" onClick={send}>{t.send}</button>:<button className="btn green" onClick={verify}>{t.login}</button>}
+    <button className="btn ghost" onClick={()=>onLogin({guest:true})}>{t.guest}</button>
+  </div>;
+}
+
+function App(){
+  const [lang,setLang]=useState(ls.get('lang','en'));
+  const [user,setUser]=useState(ls.get('user',null));
+  const [page,setPage]=useState(()=>location.hash.slice(1)||'home');
+  const [fs,setFs]=useState(ls.get('fs',0));
+  const [hc,setHc]=useState(ls.get('hc',false));
+  const [q,setQ]=useState('');
+  const [done,setDone]=useState(ls.get('done',{}));
+  const [speaking,setSpeaking]=useState(false);
+  const [msg,setMsg]=useState('');
+  const t=T[lang],k=I[lang];
+
+  useEffect(()=>{const f=()=>{setPage(location.hash.slice(1)||'home');window.scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+  useEffect(()=>{document.documentElement.style.fontSize=[20,24,28][fs]+'px';ls.set('fs',fs)},[fs]);
+  useEffect(()=>{document.body.classList.toggle('hc',hc);ls.set('hc',hc)},[hc]);
+  useEffect(()=>{document.documentElement.lang=lang;ls.set('lang',lang)},[lang]);
+  useEffect(()=>{if(msg){const x=setTimeout(()=>setMsg(''),3000);return()=>clearTimeout(x)}},[msg]);
+
+  const go=p=>{try{location.hash=p}catch(e){}setPage(p);setQ('');stop();window.scrollTo(0,0)};
+  const speak=text=>{
+    if(!('speechSynthesis' in window))return setMsg(t.nosp);
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang=V[lang];u.rate=.85;
+    u.onend=u.onerror=()=>setSpeaking(false);
+    setSpeaking(true);speechSynthesis.speak(u);
+  };
+  function stop(){try{speechSynthesis.cancel()}catch(e){}setSpeaking(false)}
+  const toggle=id=>{const n={...done,[id]:!done[id]};setDone(n);ls.set('done',n);setMsg('👍')};
+  const login=u=>{setUser(u);ls.set('user',u);go('home')};
+  const logout=()=>{setUser(null);ls.set('user',null);stop()};
+
+  const bar=<header className="bar">
+    <button className="brand" onClick={()=>user&&go('home')}>🤝 {t.app}</button>
+    <div className="tools">
+      {Object.keys(L).map(l=><button key={l} className={'chip'+(l===lang?' on':'')} onClick={()=>setLang(l)}>{L[l]}</button>)}
+      <button className="chip" aria-label="Smaller text" onClick={()=>setFs(Math.max(0,fs-1))}>A−</button>
+      <button className="chip" aria-label="Larger text" onClick={()=>setFs(Math.min(2,fs+1))}>A+</button>
+      <button className={'chip'+(hc?' on':'')} aria-pressed={hc} onClick={()=>setHc(!hc)}>◐ {t.hc}</button>
+      {speaking&&<button className="chip" onClick={stop}>⏹ {t.stop}</button>}
+      {user&&<button className="chip" onClick={logout}>{t.out}</button>}
+    </div>
+  </header>;
+  const toast=msg&&<div className="toast" role="status">{msg}</div>;
+
+  if(!user)return <>{bar}<main><Login t={t} lang={lang} setLang={setLang} onLogin={login} speak={speak}/></main>{toast}</>;
+
+  const sec=S.find(s=>s.id===page);
+  const total=C.length,n=C.filter(c=>done[c.id]).length;
+  const ql=q.trim().toLowerCase();
+  const rs=ql?S.filter(s=>s.t.join(' ').toLowerCase().includes(ql)):S;
+  const rc=ql?C.filter(c=>(c.t.join(' ')+c.p.flat().join(' ')).toLowerCase().includes(ql)):[];
+
+  const secText=()=>!sec?'':sec.id==='about'?t.about:sec.id==='help'?t.helpt+' '+HELP.map(h=>h[k]+' '+h[3].split('').join(' ')).join('. '):C.filter(c=>c.s===sec.id).map(c=>c.t[k]+'. '+c.p[k].join(' ')).join(' ');
+
+  return <>{bar}
+    <nav className="nav" aria-label="Sections">
+      <button className={'chip'+(page==='home'?' on':'')} onClick={()=>go('home')}>🏠 {t.home}</button>
+      {S.map(s=><button key={s.id} className={'chip'+(page===s.id?' on':'')} onClick={()=>go(s.id)}>{s.i} {s.t[k]}</button>)}
+    </nav>
+    <main>
+    {!sec?<>
+      <div className="hero">
+        <div className="art" aria-hidden="true">👵📱👴</div>
+        <div style={{flex:1,minWidth:240}}>
+          <h1>{t.hi}, {user.guest?t.guestN:'+91 '+user.phone}!</h1>
+          <p>{t.tag}</p>
+          <button className="btn ghost" onClick={()=>speak(t.hi+'. '+t.pick)}>🔊 {t.read}</button>
+        </div>
+      </div>
+      <label htmlFor="q" style={{display:'none'}}>{t.search}</label>
+      <input id="q" className="search" type="search" placeholder={'🔍 '+t.search} value={q} onChange={e=>setQ(e.target.value)}/>
+      <p>{t.prog}: <b>{n}/{total}</b></p>
+      <div className="bar-p" role="progressbar" aria-valuenow={n} aria-valuemax={total}><i style={{width:(n/total*100)+'%'}}/></div>
+      <h2>{t.pick}</h2>
+      {!rs.length&&!rc.length&&<p className="err">{t.none}</p>}
+      <div className="grid">
+        {rs.map(s=><button key={s.id} className="card sec" style={{'--c':s.c}} onClick={()=>go(s.id)}>
+          <span className="ic" aria-hidden="true">{s.i}</span><span>{s.t[k]}</span></button>)}
+      </div>
+      {rc.length>0&&<><h2>{t.step} ▸</h2>{rc.map(c=><Lesson key={c.id} c={c} k={k} t={t} speak={speak} done={done} toggle={toggle}/>)}</>}
+    </>:<>
+      <button className="btn ghost" onClick={()=>go('home')}>← {t.home}</button>
+      <h1>{sec.i} {sec.t[k]}</h1>
+      {sec.id!=='yt'&&<button className="btn pur" onClick={()=>speak(sec.t[k]+'. '+secText())}>🔊 {t.read}</button>}
+      {C.filter(c=>c.s===sec.id).map(c=><Lesson key={c.id} c={c} k={k} t={t} speak={speak} done={done} toggle={toggle}/>)}
+      {sec.id==='safe'&&<Quiz t={t} k={k} speak={speak}/>}
+      {sec.id==='yt'&&<><p>{t.ytn}</p>{YT.map(y=><div className="card" key={y}><h3>▶️ {y}</h3>
+        <a className="btn" target="_blank" rel="noopener noreferrer" href={'https://www.youtube.com/results?search_query='+encodeURIComponent(y+' '+({en:'English',kn:'Kannada',hi:'Hindi'}[lang]))}>YouTube ({L[lang]})</a></div>)}</>}
+      {sec.id==='about'&&<div className="card"><p style={{fontSize:'1.3rem'}}>{t.about}</p></div>}
+      {sec.id==='help'&&<><p>{t.helpt}</p>{HELP.map(h=><div className="card" key={h[3]}><h3>{h[k]}</h3>
+        <a className="btn green" href={'tel:'+h[3]}>📞 {t.call} {h[3]}</a></div>)}</>}
+    </>}
+    </main>{toast}</>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
